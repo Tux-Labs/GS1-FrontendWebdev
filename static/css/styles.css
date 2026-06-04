@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+*, a, p, h1, h2, h3, h4, h5, h6, span {
+  font-family: "Inter", sans-serif;
+}
+
+:root {
+  --primary-color: #10B981;
+  --secondary-color: #052C22;
+  --tertiary-color: #D1FAE5;
+  --background-color: #020617;
+  --text-color: #fff;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.navbarContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--secondary-color);
+}
+.navbarContainer a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s ease;
+}
+.navbarContainer a:hover {
+  color: var(--primary-color);
+}
+.navbarContainer #title {
+  font-size: 24px;
+  color: var(--primary-color);
+  font-weight: 700;
+  padding-right: 50px;
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 60px 20px;
+}
+.headerContainer .headerText {
+  max-width: 500px;
+}
+.headerContainer .headerText #headerSpan {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary-color);
+  letter-spacing: 1.5px;
+  border-radius: 15px;
+  padding: 5px 25px;
+  border: 1px solid var(--primary-color);
+  background-color: color-mix(in srgb, var(--primary-color), transparent 75%);
+}
+.headerContainer .headerText h1 {
+  font-size: 64px;
+  margin: 20px 0;
+  font-weight: 700;
+}
+.headerContainer .headerText h1 span {
+  color: var(--primary-color);
+  font-size: 64px;
+  margin: 20px 0;
+  font-weight: 700;
+}
+.headerContainer .headerText p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--tertiary-color);
+}
+.headerContainer .headerImage {
+  max-width: 500px;
+}
+.headerContainer .headerImage img {
+  width: 400px;
+  border-radius: 10px;
+}
+.headerContainer .headerImage .headerPopup {
+  background-color: transparent;
+  backdrop-filter: blur(20px);
+  border: 1px solid darkgrey;
+  color: var(--text-color);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.headerContainer .headerImage .headerPopup div img {
+  width: 32px;
+}
+.headerContainer .headerImage .headerPopup div {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+/*# sourceMappingURL=styles.css.map */
