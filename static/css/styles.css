@@ -1,0 +1,626 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+*, a, p, h1, h2, h3, h4, h5, h6, span {
+  font-family: "Inter", sans-serif;
+}
+
+:root {
+  --primary-color: #10B981;
+  --secondary-color: #052C22;
+  --tertiary-color: #D1FAE5;
+  --background-color: #020617;
+  --text-color: #fff;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sectionContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.sectionContainer .sectionHeader {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.sectionContainer .sectionHeader .sectionTitle {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+.sectionContainer .sectionHeader .sectionSubtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: hsl(220, 15%, 65%);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+
+.sectionSubtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: hsl(220, 15%, 65%);
+}
+
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: hsla(222, 84%, 5%, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsla(220, 15%, 35%, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+.siteHeader.scrolled {
+  box-shadow: 0 4px 32px hsla(0, 0%, 0%, 0.4);
+}
+.siteHeader .headerContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 64px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.siteHeader .headerContainer .siteLogo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.siteHeader .headerContainer .navigationMenu {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  list-style: none;
+}
+.siteHeader .headerContainer .navigationMenu .navLink {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: hsl(220, 15%, 65%);
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+.siteHeader .headerContainer .navigationMenu .navLink:hover {
+  color: var(--primary-color);
+}
+
+.heroSection {
+  position: relative;
+  min-height: 820px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, hsla(160, 55%, 42%, 0.12) 0%, transparent 50%), radial-gradient(circle at 10% 80%, hsla(155, 50%, 50%, 0.06) 0%, transparent 40%);
+  pointer-events: none;
+}
+.heroSection .heroContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.heroSection .heroContainer .heroContent {
+  display: flex;
+  flex-direction: column;
+}
+.heroSection .heroContainer .heroContent .heroBadge {
+  display: inline-block;
+  padding: 4px 16px;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid hsla(160, 60%, 30%, 0.25);
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.heroSection .heroContainer .heroContent .heroHeadline {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+  margin-bottom: 24px;
+}
+.heroSection .heroContainer .heroContent .heroHeadline .heroHighlight {
+  color: var(--primary-color);
+}
+.heroSection .heroContainer .heroContent .heroSubtitle {
+  font-size: 18px;
+  line-height: 1.65;
+  color: hsl(220, 15%, 65%);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+.heroSection .heroContainer .heroVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.heroSection .heroContainer .heroVisual .heroImageCard {
+  background: hsla(222, 30%, 8%, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsla(220, 15%, 50%, 0.2);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 24px 64px hsla(0, 0%, 0%, 0.4);
+  transform: rotate(1deg);
+  transition: transform 0.5s ease;
+}
+.heroSection .heroContainer .heroVisual .heroImageCard:hover {
+  transform: rotate(0deg);
+}
+.heroSection .heroContainer .heroVisual .heroImageCard .heroImage {
+  border-radius: 8px;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.heroSection .heroContainer .heroVisual .heroBioCard {
+  position: absolute;
+  bottom: -24px;
+  left: -32px;
+  background: hsla(222, 30%, 8%, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsla(220, 15%, 50%, 0.2);
+  border-radius: 16px;
+  padding: 20px 24px;
+  max-width: 220px;
+  box-shadow: 0 12px 32px hsla(0, 0%, 0%, 0.3);
+}
+.heroSection .heroContainer .heroVisual .heroBioCard .heroBioCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.heroSection .heroContainer .heroVisual .heroBioCard .heroBioCardHeader .heroBioLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+.heroSection .heroContainer .heroVisual .heroBioCard .heroBioText {
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(220, 15%, 55%);
+}
+
+.problemSection {
+  padding: 120px 0;
+  background-color: hsla(222, 70%, 4%, 0.3);
+}
+.problemSection .problemGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.problemSection .problemGrid .problemCard {
+  padding: 32px;
+  background-color: hsl(222, 35%, 10%);
+  border-radius: 12px;
+  border: 1px solid hsla(220, 15%, 35%, 0.3);
+  box-shadow: 0 2px 8px hsla(0, 0%, 0%, 0.2);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.problemSection .problemGrid .problemCard:hover {
+  border-color: hsla(160, 50%, 35%, 0.4);
+  transform: translateY(-4px);
+}
+.problemSection .problemGrid .problemCard .problemIconWrapper {
+  width: 48px;
+  height: 48px;
+  background-color: hsl(0, 72%, 25%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.problemSection .problemGrid .problemCard .problemCardTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+.problemSection .problemGrid .problemCard .problemCardText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: hsl(220, 15%, 60%);
+}
+
+.technologySection {
+  padding: 120px 0;
+  background-color: hsl(222, 84%, 3%);
+}
+.technologySection .technologyContent {
+  max-width: 900px;
+}
+.technologySection .technologyContent .technologyIntro {
+  font-size: 18px;
+  line-height: 1.65;
+  color: hsl(220, 15%, 65%);
+  margin-bottom: 48px;
+}
+.technologySection .technologyContent .techFeaturesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.technologySection .technologyContent .techFeaturesGrid .techFeatureItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.technologySection .technologyContent .techFeaturesGrid .techFeatureItem .techFeatureTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-color);
+  margin-bottom: 4px;
+}
+.technologySection .technologyContent .techFeaturesGrid .techFeatureItem .techFeatureText {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: hsl(220, 15%, 55%);
+}
+
+.objectivesSection {
+  padding: 120px 0;
+}
+.objectivesSection .objectivesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 80px;
+  gap: 16px;
+}
+.objectivesSection .objectivesHeader .objectivesHeaderLeft {
+  max-width: 520px;
+}
+.objectivesSection .objectivesHeader .objectivesWatermark {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--primary-color);
+  opacity: 0.06;
+  line-height: 1;
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+.objectivesSection .objectivesList {
+  display: flex;
+  flex-direction: column;
+}
+.objectivesSection .objectivesList .objectivesItem {
+  display: flex;
+  align-items: center;
+  padding: 24px 16px;
+  border-bottom: 1px solid hsla(220, 15%, 35%, 0.3);
+  gap: 24px;
+  transition: background-color 0.3s ease;
+  border-radius: 4px;
+}
+.objectivesSection .objectivesList .objectivesItem:hover {
+  background-color: hsl(222, 35%, 10%);
+}
+.objectivesSection .objectivesList .objectivesItem:hover .objectivesNumber {
+  color: var(--primary-color);
+}
+.objectivesSection .objectivesList .objectivesItem:hover .objectivesArrow {
+  transform: translateX(8px);
+}
+.objectivesSection .objectivesList .objectivesItem .objectivesNumber {
+  font-size: 32px;
+  font-weight: 700;
+  color: hsl(220, 15%, 45%);
+  min-width: 56px;
+  transition: color 0.3s ease;
+}
+.objectivesSection .objectivesList .objectivesItem .objectivesItemTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.audienceSection {
+  padding: 120px 0;
+  background-color: hsl(222, 84%, 3%);
+}
+.audienceSection .audienceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.audienceSection .audienceGrid .audienceCard {
+  background-color: hsl(222, 35%, 10%);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid hsla(220, 15%, 35%, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.audienceSection .audienceGrid .audienceCard:hover {
+  transform: translateY(-4px);
+  border-color: hsla(160, 50%, 35%, 0.4);
+}
+.audienceSection .audienceGrid .audienceCard .audienceIconWrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: hsla(160, 60%, 36%, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.audienceSection .audienceGrid .audienceCard .audienceCardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+.audienceSection .audienceGrid .audienceCard .audienceCardText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: hsl(220, 15%, 60%);
+}
+
+.benefitsSection {
+  padding: 120px 0;
+}
+.benefitsSection .benefitsLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.benefitsSection .benefitsLayout .benefitsImageWrapper {
+  order: 1;
+}
+.benefitsSection .benefitsLayout .benefitsImageWrapper .benefitsImage {
+  border-radius: 16px;
+  box-shadow: 0 16px 48px hsla(0, 0%, 0%, 0.4);
+  border: 1px solid hsla(220, 15%, 35%, 0.2);
+  width: 100%;
+}
+.benefitsSection .benefitsLayout .benefitsContent {
+  order: 2;
+}
+.benefitsSection .benefitsLayout .benefitsContent .benefitsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.benefitsSection .benefitsLayout .benefitsContent .benefitsList .benefitsListItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  color: var(--text-color);
+}
+.benefitsSection .benefitsLayout .benefitsContent .benefitsList .benefitsListItem .benefitsCheckWrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: hsla(160, 60%, 36%, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.applicationSection {
+  padding: 120px 0;
+  background-color: hsla(222, 70%, 4%, 0.3);
+}
+.applicationSection .applicationLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.applicationSection .applicationLayout .applicationCards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard {
+  padding: 28px 32px;
+  background-color: hsl(222, 30%, 14%);
+  border-radius: 16px;
+  border: 1px solid hsla(220, 15%, 35%, 0.2);
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationCardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationCardText {
+  font-size: 15px;
+  line-height: 1.65;
+  color: hsl(220, 15%, 60%);
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow .applicationStat {
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow .applicationStat.applicationStatPrimary {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border: 1px solid hsla(160, 60%, 30%, 0.25);
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow .applicationStat.applicationStatSecondary {
+  background-color: hsl(160, 65%, 16%);
+  color: var(--tertiary-color);
+  border: 1px solid hsla(160, 50%, 30%, 0.25);
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow .applicationStat .applicationStatLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+.applicationSection .applicationLayout .applicationCards .applicationCard .applicationStatsRow .applicationStat .applicationStatValue {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+.applicationSection .applicationLayout .applicationImageWrapper {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.applicationSection .applicationLayout .applicationImageWrapper .applicationImage {
+  border-radius: 16px;
+  box-shadow: 0 24px 56px hsla(0, 0%, 0%, 0.45);
+  border: 1px solid hsla(220, 15%, 35%, 0.2);
+  width: 100%;
+}
+
+.quizSection {
+  padding: 120px 0;
+}
+.quizSection .quizContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.quizSection .quizContainer .quizHeadline {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+.quizSection .quizContainer .quizSubtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: hsl(220, 15%, 65%);
+  margin-bottom: 48px;
+}
+
+.footerSection {
+  background-color: hsl(222, 84%, 3%);
+  border-top: 1px solid hsla(220, 15%, 35%, 0.2);
+}
+.footerSection .footerContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.footerSection .footerContainer .footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footerSection .footerContainer .footerBrand .footerLogo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+.footerSection .footerContainer .footerBrand .footerCopyright {
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(220, 15%, 50%);
+}
+.footerSection .footerContainer .footerUl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style-type: none;
+}
+.footerSection .footerContainer .footerUl .footerLi {
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(220, 15%, 50%);
+  transition: color 0.2s ease;
+}
+.footerSection .footerContainer .footerUl .footerLi:hover {
+  color: var(--primary-color);
+}
+.footerSection .footerContainer .footerActions {
+  display: flex;
+  gap: 12px;
+}
+.footerSection .footerContainer .footerActions .footerActionButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid hsla(220, 15%, 35%, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+.footerSection .footerContainer .footerActions .footerActionButton:hover {
+  background-color: hsl(222, 35%, 12%);
+}
+
+/*# sourceMappingURL=styles.css.map */
