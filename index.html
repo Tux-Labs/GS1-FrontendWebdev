@@ -379,6 +379,13 @@
         <p class="quizSubtitle">
           Faça esse quiz para saber seus conhecimentos sobre o Protocolo: Éden
         </p>
+
+        <div class="quizWrapper">
+          <div id="quizInner">
+            <button class="buttonPrimaryLarge" id="quizStart">Iniciar Quiz</button>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -405,29 +412,7 @@
     </div>
   </footer>
 
-  <script>
-    // Scroll-reveal animation
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    document.querySelectorAll('section').forEach((section) => {
-      observer.observe(section);
-    });
-
-    // Header shadow on scroll
-    const header = document.querySelector('.siteHeader');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 20);
-    });
-  </script>
+  <script src="./static/js/script.js"></script>
 
 </body>
 </html>
