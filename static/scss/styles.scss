@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-*, a, p, h1, h2, h3, h4, h5, h6, span {
+*, a, p, h1, h2, h3, h4, h5, h6, span, li {
     font-family: "Inter", sans-serif;
 }
 
@@ -363,6 +363,10 @@ section {
           font-weight: 600;
           line-height: 1.5;
           color: hsl(220, 15%, 55%);
+        }
+
+        .techFeatureIcon {
+          width: 24px;
         }
       }
     }
